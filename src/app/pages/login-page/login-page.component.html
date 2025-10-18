@@ -1,0 +1,21 @@
+<div class="h-screen flex items-center justify-center">
+
+
+    <div class="flex flex-col bg-[var(--mat-sys-surface-container)] p-6 rounded-xl w-[400px]">
+        <span class="text-2xl font-bold mb-[20px]">Bienvenido/a</span>
+        <mat-form-field appearance="outline">
+            <mat-label>Usuario</mat-label>
+            <input matInput>
+            <!-- <mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
+            <mat-hint>Hint</mat-hint> -->
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+            <mat-label>Password</mat-label>
+            <input type="password" matInput>
+            <!-- <mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
+            <mat-hint>Hint</mat-hint> -->
+        </mat-form-field>
+
+        <button mat-flat-button (click)="onLogin()">Ingresar</button>
+    </div>
+</div>
