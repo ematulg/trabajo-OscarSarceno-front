@@ -21,64 +21,65 @@
                     </button>
                 </div>
             </div>
-    
-            <table mat-table [dataSource]="dataSource" class="">
-                <ng-container matColumnDef="product_id">
-                    <th mat-header-cell *matHeaderCellDef> ID </th>
-                    <td mat-cell *matCellDef="let element"> {{element.product_id}} </td>
-                </ng-container>
-    
-                <ng-container matColumnDef="product_name">
-                    <th mat-header-cell *matHeaderCellDef> Nombre </th>
-                    <td mat-cell *matCellDef="let element"> {{element.product_name}} </td>
-                </ng-container>
-    
-                <ng-container matColumnDef="sku">
-                    <th mat-header-cell *matHeaderCellDef> SKU </th>
-                    <td mat-cell *matCellDef="let element"> {{element.sku}} </td>
-                </ng-container>
-    
-                <ng-container matColumnDef="description">
-                    <th mat-header-cell *matHeaderCellDef> Descripción </th>
-                    <td mat-cell *matCellDef="let element"> {{element.description}} </td>
-                </ng-container>
-    
-                <ng-container matColumnDef="price">
-                    <th mat-header-cell *matHeaderCellDef> Precio </th>
-                    <td mat-cell *matCellDef="let element"> {{element.price}} </td>
-                </ng-container>
-    
-                <ng-container matColumnDef="category">
-                    <th mat-header-cell *matHeaderCellDef> Categoría </th>
-                    <td mat-cell *matCellDef="let element"> {{element.category}} </td>
-                </ng-container>
-    
-                <ng-container matColumnDef="status">
-                    <th mat-header-cell *matHeaderCellDef> Estado </th>
-                    <td mat-cell *matCellDef="let element"> {{element.status}} </td>
-                </ng-container>
-    
-                <ng-container matColumnDef="actions">
-                    <th mat-header-cell *matHeaderCellDef><div class="text-center">Acciones</div></th>
-                    <td mat-cell *matCellDef="let element">
-                        <div class="text-center">
-                            <button mat-button (click)="onEditProduct(element)">
-                                <div class="flex items-center gap-1">
-                                    <mat-icon>edit</mat-icon>
-                                    <span>Editar</span>
-                                </div>
-                            </button>
-                        </div>
-                    </td>
-                </ng-container>
-    
-                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-            </table>
-            <mat-paginator [pageSizeOptions]="[10, 20]"
-                     showFirstLastButtons
-                     aria-label="Select page of periodic elements">
-            </mat-paginator>
+            <div class="bg-[var(--mat-sys-surface)] rounded-2xl p-2">
+                <table mat-table [dataSource]="dataSource" class="">
+                    <ng-container matColumnDef="product_id">
+                        <th mat-header-cell *matHeaderCellDef> ID </th>
+                        <td mat-cell *matCellDef="let element"> {{element.product_id}} </td>
+                    </ng-container>
+        
+                    <ng-container matColumnDef="product_name">
+                        <th mat-header-cell *matHeaderCellDef> Nombre </th>
+                        <td mat-cell *matCellDef="let element"> {{element.product_name}} </td>
+                    </ng-container>
+        
+                    <ng-container matColumnDef="sku">
+                        <th mat-header-cell *matHeaderCellDef> SKU </th>
+                        <td mat-cell *matCellDef="let element"> {{element.sku}} </td>
+                    </ng-container>
+        
+                    <ng-container matColumnDef="description">
+                        <th mat-header-cell *matHeaderCellDef> Descripción </th>
+                        <td mat-cell *matCellDef="let element"> {{element.description}} </td>
+                    </ng-container>
+        
+                    <ng-container matColumnDef="price">
+                        <th mat-header-cell *matHeaderCellDef> Precio </th>
+                        <td mat-cell *matCellDef="let element"> {{element.price}} </td>
+                    </ng-container>
+        
+                    <ng-container matColumnDef="category">
+                        <th mat-header-cell *matHeaderCellDef> Categoría </th>
+                        <td mat-cell *matCellDef="let element"> {{element.category}} </td>
+                    </ng-container>
+        
+                    <ng-container matColumnDef="status">
+                        <th mat-header-cell *matHeaderCellDef> Estado </th>
+                        <td mat-cell *matCellDef="let element"> {{element.status}} </td>
+                    </ng-container>
+        
+                    <ng-container matColumnDef="actions">
+                        <th mat-header-cell *matHeaderCellDef><div class="text-center">Acciones</div></th>
+                        <td mat-cell *matCellDef="let element">
+                            <div class="text-center">
+                                <button mat-button (click)="onEditProduct(element)">
+                                    <div class="flex items-center gap-1">
+                                        <mat-icon>edit</mat-icon>
+                                        <span>Editar</span>
+                                    </div>
+                                </button>
+                            </div>
+                        </td>
+                    </ng-container>
+        
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                </table>
+                <mat-paginator [pageSizeOptions]="[10, 20]"
+                         showFirstLastButtons
+                         aria-label="Select page of periodic elements">
+                </mat-paginator>
+            </div>
         </div>
     }
 
