@@ -13,3 +13,20 @@ html {
 mat-form-field .mdc-notched-outline__notch {
   border-right: none;
 }
+
+
+// Sobrescribe el estilo para todas las tablas de tu aplicación
+:root {
+  @include mat.table-overrides((
+    background-color: var(--mat-sys-surface-container), // Fondo del contenedor de la tabla
+    // header-headline-color: #333, // Color del texto de la cabecera
+  ));
+
+    // AÑADE ESTO para el paginador:
+  @include mat.paginator-overrides((
+    container-background-color: var(--mat-sys-surface-container), // Fondo del paginador
+    // label-text-color: #000000,          // Color del texto de la etiqueta
+    // page-size-text-color: #000000,      // Color del texto de "Items por página"
+  ));
+}
+
