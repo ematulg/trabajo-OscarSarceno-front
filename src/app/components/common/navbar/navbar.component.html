@@ -1,13 +1,22 @@
-<div class="bg-[var(--mat-sys-surface-container)] w-full flex justify-center items-center h-16 px-4 shadow-md">
-    
+<div class="bg-[var(--mat-sys-surface-container)] w-full flex justify-center items-center h-16 px-4 relative">
+	<div class="absolute left-5">
+		<!-- <span class="font-semibold cursor-pointer 
+					inline-block 
+					transition-all duration-300 
+					hover:scale-105 hover:shadow-lg" (click)="onHome()" >
+			INV-ASCS 🌿
+		</span> -->
 
+		<a mat-button 
+			[routerLink]="'/home'"
+		>INV-ASCS 🍙</a>
+	</div>
     @for(menu of menuList; track menu.idMenu){
         <a mat-button 
 			[routerLink]="menu.route"
+			routerLinkActive="active-link"
 		>{{ menu.name }}</a>
     }
-
-    
 </div>
 
 

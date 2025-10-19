@@ -1,0 +1,12 @@
+/* En tu archivo .scss del componente de navegación */
+
+.active-link {
+    // Cambia el color de fondo para indicar que está activo
+    background-color: rgba(74, 74, 83, 0.3); // Un gris sutil
+
+    // O cambia el color del texto a tu color primario
+    // color: var(--mat-primary-text-color) !important;
+    
+    // Opcional: Aumenta la intensidad de la fuente
+    font-weight: 600;
+}
