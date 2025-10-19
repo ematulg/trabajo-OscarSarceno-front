@@ -1,0 +1,158 @@
+<div class="container mx-auto">
+    <div class="flex flex-col gap-1 mb-8">
+        <span class="text-2xl font-semibold">Facturación</span>
+    </div>
+    <div class="grid grid-cols-4 gap-4">
+        <div class="flex flex-col gap-2 bg-[var(--mat-sys-surface-container)] rounded-3xl p-5">
+            <div>
+                <div class="mb-6">
+                    <span class="text-xl font-semibold">Datos generales</span>
+                </div>
+                <div>
+                    <mat-form-field appearance="outline" class="w-full mb-4">
+                        <mat-label>Serie</mat-label>
+                        <input matInput disabled />
+                    </mat-form-field>
+                </div>
+            </div>
+            <div>
+                <div class="mb-6">
+                    <span class="text-xl font-semibold">Datos del cliente</span>
+                </div>
+                <div>
+                    <mat-form-field appearance="outline" class="w-full mb-4">
+                        <mat-label>NIT</mat-label>
+                        <input matInput placeholder="Ingresa el NIT del cliente" />
+                    </mat-form-field>
+                    <mat-form-field appearance="outline" class="w-full mb-4">
+                        <mat-label>Nombre</mat-label>
+                        <input matInput placeholder="Ingresa el nombre del cliente" />
+                    </mat-form-field>
+                    <mat-form-field appearance="outline" class="w-full mb-4">
+                        <mat-label>Dirección</mat-label>
+                        <input matInput placeholder="Ingresa la dirección del cliente" />
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2">
+                <button mat-flat-button color="primary">Guardar factura</button>
+                <button mat-button color="primary">Cancelar</button>
+            </div>
+        </div>
+        <div class="col-span-3 flex flex-col gap-2 bg-[var(--mat-sys-surface-container)] rounded-3xl p-5">
+            <div class="grid grid-cols-1 gap-4">
+                <div class="p-2 rounded-2xl flex flex-col gap-2">
+
+                    <mat-form-field appearance="outline" class="w-full ">
+                        <mat-label>🔍 Buscar producto</mat-label>
+                        <input matInput placeholder="Ingresa el nombre o SKU del producto" />
+                    </mat-form-field>
+
+                    <div class="bg-[var(--mat-sys-surface)] rounded-2xl p-2 h-60 overflow-y-auto">
+                        <table mat-table [dataSource]="dataSource" class="w-full">
+                            <ng-container matColumnDef="product">
+                                <th mat-header-cell *matHeaderCellDef> Producto </th>
+                                <td mat-cell *matCellDef="let element"> {{element.product}} </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="stock">
+                                <th mat-header-cell *matHeaderCellDef> Stock </th>
+                                <td mat-cell *matCellDef="let element"> Q{{element.stock}} </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="price">
+                                <th mat-header-cell *matHeaderCellDef> Precio </th>
+                                <td mat-cell *matCellDef="let element"> Q{{element.price}} </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="actions">
+                                <th mat-header-cell *matHeaderCellDef>
+                                    <div class="flex justify-center">Acción</div>
+                                </th>
+                                <td mat-cell *matCellDef="let element">
+                                    <div class="flex justify-center cursor-pointer 
+                                                    text-[var(--mat-sys-primary)]
+                                                    hover:bg-[var(--mat-sys-on-secondary)]
+                                                    rounded-full p-2 transition-colors duration-200">
+                                        <mat-icon>add_shopping_cart</mat-icon>
+                                    </div>
+                                </td>
+                            </ng-container>
+
+                            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                        </table>
+                    </div>
+                </div>
+                <div>
+                    <div class="bg-[var(--mat-sys-surface)] p-2 rounded-2xl flex flex-col gap-2">
+                        <div class="flex px-2 justify-between">
+                            <span class="text-xl font-semibold">Productos agregados</span>
+                            <div class="flex items-center gap-3">
+                                <span class="text-lg font-light">Total</span>
+                                <span class="text-2xl font font-semibold">Q130.00</span>
+                            </div>
+                        </div>
+                        <div class="bg-[var(--mat-sys-surface)] rounded-2xl p-2 h-90 overflow-y-auto">
+                            <table mat-table [dataSource]="dataSourceAdded" class="w-full">
+                                <ng-container matColumnDef="product">
+                                    <th mat-header-cell *matHeaderCellDef> Producto </th>
+                                    <td mat-cell *matCellDef="let element"> {{element.product}} </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="quantity">
+                                    <th mat-header-cell *matHeaderCellDef> <div class="text-center">Cantidad</div></th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <div class="flex justify-center gap-1">
+                                            <div class="flex justify-center cursor-pointer 
+                                                    text-[var(--mat-sys-primary)]
+                                                    hover:bg-[var(--mat-sys-on-secondary)]
+                                                    rounded-full transition-colors duration-200">
+                                                <mat-icon>remove</mat-icon>
+                                            </div>
+                                            <input matInput min="1" max="{{element.stock}}" value="1"
+                                                class="w-12 text-center" />
+                                            <div class="flex justify-center cursor-pointer
+                                                    text-[var(--mat-sys-primary)]
+                                                    hover:bg-[var(--mat-sys-on-secondary)]
+                                                    rounded-full transition-colors duration-200">
+                                                <mat-icon>add</mat-icon>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="price">
+                                    <th mat-header-cell *matHeaderCellDef> Precio </th>
+                                    <td mat-cell *matCellDef="let element"> Q{{element.price}} </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="subtotal">
+                                    <th mat-header-cell *matHeaderCellDef> Subtotal </th>
+                                    <td mat-cell *matCellDef="let element"> Q{{element.price}} </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="actions">
+                                    <th mat-header-cell *matHeaderCellDef>
+                                        <div class="flex justify-center">Acción</div>
+                                    </th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <div class="flex justify-center cursor-pointer 
+                                                    text-red-400
+                                                    hover:bg-red-200 hover:text-red-400 
+                                                    rounded-full p-2 transition-colors duration-200">
+                                            <mat-icon>delete</mat-icon>
+                                        </div>
+                                    </td>
+                                </ng-container>
+
+                                <tr mat-header-row *matHeaderRowDef="displayedColumnsAdded"></tr>
+                                <tr mat-row *matRowDef="let row; columns: displayedColumnsAdded;"></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
