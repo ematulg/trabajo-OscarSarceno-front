@@ -20,7 +20,7 @@ export class NavbarComponent {
   menuList: Menu[] = [ 
     { idMenu: 1, name: 'Inicio', route: '/home' },
     { idMenu: 2, name: 'Productos', route: '/products' },
-    { idMenu: 2, name: 'Inventario', route: '/inventory' },
+    { idMenu: 3, name: 'Ventas', route: '/sales' },
   ];
 
 }
