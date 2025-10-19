@@ -21,6 +21,7 @@ export class NavbarComponent {
     { idMenu: 1, name: 'Inicio', route: '/home' },
     { idMenu: 2, name: 'Productos', route: '/products' },
     { idMenu: 3, name: 'Ventas', route: '/sales' },
+    { idMenu: 4, name: 'Inventario', route: '/inventory' },
   ];
 
 }
