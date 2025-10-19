@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule, MatHint, MatLabel } from '@angular/material/form-field';
 
 import { MatIconModule } from "@angular/material/icon";
 import { MatInputModule } from '@angular/material/input';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login-page',
@@ -14,8 +15,10 @@ import { MatInputModule } from '@angular/material/input';
 
 export default class LoginPageComponent {
 
+  private router = inject(Router);
+
   onLogin(): void {
-    
+    this.router.navigate(['/home']);
   }
 
 }

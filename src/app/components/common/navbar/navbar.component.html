@@ -2,7 +2,9 @@
     
 
     @for(menu of menuList; track menu.idMenu){
-        <a mat-button href="https://www.google.com/" target="_blank">{{ menu.name }}</a>
+        <a mat-button 
+			[routerLink]="menu.route"
+		>{{ menu.name }}</a>
     }
 
     
