@@ -38,7 +38,7 @@ export class AuthService {
 //     );
 //   }
 
-//   // Opcional: verificar si el usuario está autenticado
+//   // Verificar si el usuario está autenticado
 //   checkAuth(): Observable<any> {
 //     return this.http.get(`${this.API_URL}/auth/verify`, {
 //       withCredentials: true
