@@ -5,6 +5,7 @@ import { MatFormFieldModule, MatLabel } from '@angular/material/form-field';
 import { MatIconModule } from "@angular/material/icon";
 import { MatInputModule } from '@angular/material/input';
 import { Router } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-login-page',
@@ -16,9 +17,24 @@ import { Router } from '@angular/router';
 export default class LoginPageComponent {
 
   private router = inject(Router);
+  private authService = inject(AuthService);
 
   onLogin(): void {
-    this.router.navigate(['/home']);
+    this.authService.login({ username: 'oesarcenor', password: 'password' }).subscribe({
+      next: (response) => {
+        console.log('Login successful:', response);
+        // Redirigir al usuario a la página principal u otra página protegida
+        this.router.navigate(['/home']);
+      },
+      error: (error) => {
+       alert('Login failed:');
+        // Manejar errores de login (mostrar mensaje al usuario, etc.)
+      }
+    });
+
+    // this.router.navigate(['/home']);
   }
+
+
 
 }
