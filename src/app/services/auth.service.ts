@@ -3,16 +3,8 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { Router } from '@angular/router';
 import { environment } from '../../environments/environment';
-
-interface LoginRequest {
-  username: string;
-  password: string;
-}
-
-interface LoginResponse {
-  message?: string;
-  user?: any;
-}
+import type { LoginRequest } from '../interfaces/login/login-request.interface';
+import type { LoginResponse } from '../interfaces/login/login-response.interface';
 
 @Injectable({
   providedIn: 'root'
