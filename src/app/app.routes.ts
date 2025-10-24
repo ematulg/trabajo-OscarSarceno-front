@@ -1,13 +1,17 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './guards/auth.guard';
+import { loginGuard } from './guards/login.guard';
 
 export const routes: Routes = [
     {
         path: 'login',
-        loadComponent: () => import('./pages/login-page/login-page.component').then(m => m.default)
+        // canActivate: [loginGuard],
+        loadComponent: () => import('./pages/login-page/login-page.component').then(m => m.default),
     },
     {
         path: '',
         loadComponent: () => import('./layouts/main-layout/main-layout.component').then(m => m.default),
+        canActivate: [authGuard],
         children: [
             { path: '', redirectTo: 'home', pathMatch: 'full' },
             {
@@ -27,5 +31,6 @@ export const routes: Routes = [
                 loadComponent: () => import('./pages/inventory-page/inventory-page.component').then(m => m.default)
             },
         ]
-    }
+    },
+    { path: '**', redirectTo: '' }
 ];
