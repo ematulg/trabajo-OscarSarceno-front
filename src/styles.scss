@@ -14,8 +14,7 @@ mat-form-field .mdc-notched-outline__notch {
   border-right: none;
 }
 
-
-// Sobrescribe el estilo para todas las tablas de tu aplicación
+// Sobrescribe el estilo para todas las tablas
 :root {
   @include mat.table-overrides((
     background-color: var(--mat-sys-surface), // Fondo del contenedor de la tabla
@@ -30,3 +29,19 @@ mat-form-field .mdc-notched-outline__notch {
   ));
 }
 
+
+
+
+// Estilos para Snackbar de Éxito (Success)
+.success-snackbar {
+    --mdc-snackbar-container-color: #4CAF50;
+    --mdc-snackbar-supporting-text-color: white; /* Color del texto del mensaje */
+    --mat-mdc-snack-bar-button-color: #C8E6C9; /* Color del botón de acción */
+}
+
+// Estilos para Snackbar de Error
+.error-snackbar {
+    --mdc-snackbar-container-color: #F44336;
+    --mdc-snackbar-supporting-text-color: white; 
+    --mat-mdc-snack-bar-button-color: #FFCDD2;
+}
