@@ -41,7 +41,14 @@ mat-form-field .mdc-notched-outline__notch {
 
 // Estilos para Snackbar de Error
 .error-snackbar {
-    --mdc-snackbar-container-color: #F44336;
+    --mdc-snackbar-container-color: #ff6367;
+    --mdc-snackbar-supporting-text-color: white; 
+    --mat-mdc-snack-bar-button-color: #FFCDD2;
+}
+
+// Estilos para Snackbar de Validación
+.validation-snackbar {
+    --mdc-snackbar-container-color: #d06f00;
     --mdc-snackbar-supporting-text-color: white; 
     --mat-mdc-snack-bar-button-color: #FFCDD2;
 }
