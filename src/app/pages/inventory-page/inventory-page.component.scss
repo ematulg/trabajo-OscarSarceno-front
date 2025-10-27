@@ -1,0 +1,11 @@
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none; /* Oculta las flechas */
+  margin: 0;               /* Necesario en algunos casos */
+}
+
+.input-custom {
+    background-color: var(--mat-sys-surface-container);
+    border-radius: 20px;
+    padding: 5px 20px;
+}
