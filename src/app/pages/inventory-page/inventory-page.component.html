@@ -211,7 +211,7 @@
                                                 </td>
                                             </ng-container>
 
-                                            <ng-container matColumnDef="cost">`
+                                            <ng-container matColumnDef="price">
                                                 <th mat-header-cell *matHeaderCellDef> Price </th>
                                                 <td mat-cell *matCellDef="let element"> Q{{element.price}} </td>
                                             </ng-container>
@@ -235,8 +235,8 @@
                                                 </td>
                                             </ng-container>
 
-                                            <tr mat-header-row *matHeaderRowDef="displayedColumnsAdded"></tr>
-                                            <tr mat-row *matRowDef="let row; columns: displayedColumnsAdded;"></tr>
+                                            <tr mat-header-row *matHeaderRowDef="dispColumnsAddedOutput"></tr>
+                                            <tr mat-row *matRowDef="let row; columns: dispColumnsAddedOutput;"></tr>
                                         </table>
                                     </div>
                                 </div>
