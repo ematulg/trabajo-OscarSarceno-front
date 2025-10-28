@@ -35,6 +35,6 @@ export class InventoryService {
   }
 
   getProductsStockMin(): Observable<ProductsStockMin[]> {
-    return this.http.get<ProductsStockMin[]>(`${this.API_URL}/inventory/products-min-stock8`);
+    return this.http.get<ProductsStockMin[]>(`${this.API_URL}/inventory/products-min-stock`);
   }
 }
